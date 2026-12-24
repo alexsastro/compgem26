@@ -1,0 +1,4 @@
+/home/t460p/fki/303/compgem/dz1/TurnPredicateApp/build/CMakeFiles/TurnPredicate.dir
+/home/t460p/fki/303/compgem/dz1/TurnPredicateApp/build/CMakeFiles/edit_cache.dir
+/home/t460p/fki/303/compgem/dz1/TurnPredicateApp/build/CMakeFiles/rebuild_cache.dir
+/home/t460p/fki/303/compgem/dz1/TurnPredicateApp/build/CMakeFiles/TurnPredicate_autogen.dir
