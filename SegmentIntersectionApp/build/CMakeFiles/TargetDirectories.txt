@@ -1,0 +1,4 @@
+/home/t460p/fki/303/compgem/dz2/SegmentIntersectionApp/build/CMakeFiles/SegmentIntersection.dir
+/home/t460p/fki/303/compgem/dz2/SegmentIntersectionApp/build/CMakeFiles/edit_cache.dir
+/home/t460p/fki/303/compgem/dz2/SegmentIntersectionApp/build/CMakeFiles/rebuild_cache.dir
+/home/t460p/fki/303/compgem/dz2/SegmentIntersectionApp/build/CMakeFiles/SegmentIntersection_autogen.dir

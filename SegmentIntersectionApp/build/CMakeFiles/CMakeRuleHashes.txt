@@ -1,0 +1,2 @@
+# Hashes of file build rules.
+da0d974fcab6b5dbc7d6f42c26630f90 CMakeFiles/SegmentIntersection_autogen

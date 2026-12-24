@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1000</width><height>700</height></rect></property>
+  <property name="windowTitle"><string>Пересечение двух отрезков</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainLayout">
+    <item>
+     <widget class="QWidget" name="leftPanel" native="true">
+      <property name="minimumSize"><size><width>350</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>350</width><height>16777215</height></size></property>
+      <property name="styleSheet"><string notr="true">background-color: #f4f4f4; color: #000000;</string></property>
+      <layout class="QVBoxLayout" name="leftLayout">
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="text"><string>Пересечение двух отрезков</string></property>
+         <property name="font"><font><pointsize>16</pointsize><weight>75</weight><bold>true</bold></font></property>
+         <property name="styleSheet"><string notr="true">color: #222222;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="taskLabel">
+         <property name="font"><font><pointsize>12</pointsize><weight>75</weight><bold>true</bold></font></property>
+         <property name="styleSheet"><string notr="true">color: #222222;</string></property>
+         <property name="text"><string>Что сделать</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="instrLabel">
+         <property name="font"><font><pointsize>10</pointsize></font></property>
+         <property name="styleSheet"><string notr="true">color: #333333;</string></property>
+         <property name="text">
+          <string>&lt;ul&gt;&lt;li&gt;Четыре клика — отрезки AB и CD&lt;/li&gt;&lt;li&gt;Кнопка «Рассчитать» — точка пересечения&lt;/li&gt;&lt;li&gt;Галочка — пересчет при перетаскивании&lt;/li&gt;&lt;li&gt;Особые случаи: параллельные, на одной прямой (наложение), касание концом&lt;/li&gt;&lt;/ul&gt;</string>
+         </property>
+         <property name="wordWrap"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnCalculate">
+         <property name="styleSheet"><string notr="true">padding: 8px; font-weight: bold; background-color: #e0e0e0; color: #000000; border: 1px solid #ccc; border-radius: 4px;</string></property>
+         <property name="text"><string>Рассчитать</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnClear">
+         <property name="styleSheet"><string notr="true">padding: 8px; font-weight: bold; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 4px;</string></property>
+         <property name="text"><string>Очистить</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="onlineCheckbox">
+         <property name="font"><font><pointsize>11</pointsize><weight>75</weight><bold>true</bold></font></property>
+         <property name="styleSheet"><string notr="true">color: #000000;</string></property>
+         <property name="text"><string>Онлайн-пересчет</string></property>
+         <property name="checked"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="resultLabel">
+         <property name="font"><font><pointsize>11</pointsize></font></property>
+         <property name="styleSheet"><string notr="true">font-size: 14px; color: #333; padding: 5px;</string></property>
+         <property name="text"><string>Результат: ожидание...</string></property>
+         <property name="wordWrap"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGraphicsView" name="view"/>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
