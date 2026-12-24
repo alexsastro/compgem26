@@ -1,0 +1,32 @@
+#include "Student.h"
+
+#include <cstdlib>
+
+// Разбор "name,score" в Student.
+Student parseStudentCsv(const char* line) {
+    char nameBuf[16];           // стековый буфер на 15 символов + '\0'
+    int  i = 0;
+
+    // ИСПРАВЛЕНО ДЕФЕКТ #2 (stack-buffer-overflow): копируем имя в nameBuf,
+    // ограничивая индекс последнего записываемого символа значением
+    // sizeof(nameBuf) - 1, чтобы завершающий '\0' всегда помещался в буфер.
+    while (line[i] != ',' && line[i] != '\0' &&
+           i < static_cast<int>(sizeof(nameBuf)) - 1) {
+        nameBuf[i] = line[i];
+        ++i;
+    }
+    nameBuf[i] = '\0';          // теперь i <= 15 -> запись всегда в пределах буфера
+
+    // Если имя длиннее буфера — пропускаем остаток до запятой, чтобы корректно
+    // разобрать score.
+    while (line[i] != ',' && line[i] != '\0') {
+        ++i;
+    }
+
+    int score = 0;
+    if (line[i] == ',') {
+        score = std::atoi(line + i + 1);
+    }
+
+    return Student{std::string(nameBuf), score};
+}

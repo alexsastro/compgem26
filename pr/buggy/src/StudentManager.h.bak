@@ -1,0 +1,25 @@
+#ifndef STUDENT_MANAGER_H
+#define STUDENT_MANAGER_H
+
+#include "Student.h"
+
+// Менеджер студентов: хранит массив в динамической памяти.
+class StudentManager {
+public:
+    StudentManager();
+    ~StudentManager();
+
+    void addStudent(const std::string& name, int score);
+    double averageScore() const;          // ДЕФЕКТ #4: переполнение signed int
+    void loadFromCsvLine(const char* line);
+
+    int count() const { return count_; }
+
+private:
+    void grow();                          // ДЕФЕКТ #1: off-by-one при копировании
+    Student* students_;
+    int      count_;
+    int      capacity_;
+};
+
+#endif // STUDENT_MANAGER_H

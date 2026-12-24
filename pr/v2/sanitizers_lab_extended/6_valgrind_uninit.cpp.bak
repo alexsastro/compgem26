@@ -1,0 +1,29 @@
+#include <iostream>
+
+// Valgrind #2: Ветвление на основе неинициализированной переменной
+void checkFlagBug() {
+    bool is_admin; // ОШИБКА: переменная не инициализирована
+    if (is_admin) {
+        std::cout << "Доступ разрешён (BUG)\n";
+    } else {
+        std::cout << "Доступ запрещён (BUG)\n";
+    }
+}
+
+void checkFlagFixed() {
+    bool is_admin = false; // ИСПРАВЛЕНО: явная инициализация
+    if (is_admin) {
+        std::cout << "Доступ разрешён (FIXED)\n";
+    } else {
+        std::cout << "Доступ запрещён (FIXED)\n";
+    }
+}
+
+int main() {
+#ifdef FIXED
+    checkFlagFixed();
+#else
+    checkFlagBug();
+#endif
+    return 0;
+}

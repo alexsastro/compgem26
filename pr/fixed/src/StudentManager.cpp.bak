@@ -1,0 +1,56 @@
+#include "StudentManager.h"
+
+StudentManager::StudentManager()
+    : students_(new Student[2]), count_(0), capacity_(2) {}
+
+// ИСПРАВЛЕНО ДЕФЕКТ #3 (memory leak): деструктор освобождает students_.
+// Раньше delete[] был намеренно забыт — при выходе из программы массив
+// терялся (LeakSanitizer/Valgrind: "definitely lost").
+StudentManager::~StudentManager() {
+    delete[] students_;
+}
+
+// Увеличение ёмкости массива.
+void StudentManager::grow() {
+    int newCap = capacity_ + 1;
+    Student* fresh = new Student[newCap];
+
+    // ИСПРАВЛЕНО ДЕФЕКТ #1 (heap-buffer-overflow): корректные индексы
+    // students_ — 0..capacity_-1, поэтому копируем строго i < capacity_.
+    // Раньше условие i <= capacity_ читало students_[capacity_] — на один
+    // элемент за концом массива (ASan: heap-buffer-overflow).
+    for (int i = 0; i < capacity_; ++i) {
+        fresh[i] = students_[i];
+    }
+
+    delete[] students_;
+    students_  = fresh;
+    capacity_  = newCap;
+}
+
+void StudentManager::addStudent(const std::string& name, int score) {
+    if (count_ == capacity_) grow();      // первый grow — на 3-м студенте
+    students_[count_] = Student{name, score};
+    ++count_;
+}
+
+// Средний балл.
+double StudentManager::averageScore() const {
+    if (count_ == 0) return 0.0;
+
+    // ИСПРАВЛЕНО ДЕФЕКТ #4 (signed integer overflow / UB): сумма копится
+    // в long long, чтобы INT_MAX + 1000 не переполняло signed int.
+    // Раньше total был int — суммирование оценок могло превысить INT_MAX
+    // (UBSan: signed integer overflow).
+    long long total = 0;
+    for (int i = 0; i < count_; ++i) {
+        total += students_[i].score;
+    }
+
+    return static_cast<double>(total) / count_;
+}
+
+void StudentManager::loadFromCsvLine(const char* line) {
+    Student s = parseStudentCsv(line);
+    addStudent(s.name, s.score);
+}

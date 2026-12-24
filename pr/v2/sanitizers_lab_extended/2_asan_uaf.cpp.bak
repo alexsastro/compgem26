@@ -1,0 +1,25 @@
+#include <iostream>
+
+// ASan #2: Использование памяти после освобождения (heap-use-after-free)
+int readAfterFreeBug() {
+    int* ptr = new int(42);
+    delete ptr;         // Освободили память
+    return *ptr;        // ОШИБКА: обращение к освобождённому указателю
+}
+
+int readAfterFreeFixed() {
+    int* ptr = new int(42);
+    int value = *ptr;   // ИСПРАВЛЕНО: прочитали значение до освобождения
+    delete ptr;
+    ptr = nullptr;
+    return value;
+}
+
+int main() {
+#ifdef FIXED
+    std::cout << "Значение (FIXED): " << readAfterFreeFixed() << "\n";
+#else
+    std::cout << "Значение (BUG): " << readAfterFreeBug() << "\n";
+#endif
+    return 0;
+}

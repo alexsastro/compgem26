@@ -1,0 +1,20 @@
+#include <iostream>
+
+// UBSan #2: Некорректный побитовый сдвиг (shift exponent UB)
+int shiftLeftBug(int value, int shift) {
+    return value << shift; // ОШИБКА: сдвиг 32-битного int на 35 бит
+}
+
+int shiftLeftFixed(int value, int shift) {
+    if (shift < 0 || shift >= 31) return 0; // ИСПРАВЛЕНО: проверка границ сдвига
+    return value << shift;
+}
+
+int main() {
+#ifdef FIXED
+    std::cout << "Сдвиг (FIXED): " << shiftLeftFixed(1, 35) << "\n";
+#else
+    std::cout << "Сдвиг (BUG): " << shiftLeftBug(1, 35) << "\n";
+#endif
+    return 0;
+}

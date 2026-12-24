@@ -1,0 +1,24 @@
+#include <iostream>
+#include <vector>
+
+// ASan #1: Выход за границы буфера в куче (heap-buffer-overflow)
+int getElementBug() {
+    std::vector<int> vec = {10, 20}; // Валидные индексы: 0 и 1
+    int* ptr = vec.data();
+    return *(ptr + 2);               // ОШИБКА: чтение за пределами массива
+}
+
+int getElementFixed() {
+    std::vector<int> vec = {10, 20};
+    int* ptr = vec.data();
+    return *(ptr + 1);               // ИСПРАВЛЕНО: корректный индекс 1
+}
+
+int main() {
+#ifdef FIXED
+    std::cout << "Результат (FIXED): " << getElementFixed() << "\n";
+#else
+    std::cout << "Результат (BUG): " << getElementBug() << "\n";
+#endif
+    return 0;
+}

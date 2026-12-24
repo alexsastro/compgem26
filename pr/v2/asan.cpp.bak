@@ -1,0 +1,13 @@
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> vec = {10, 20}; // Индексы: 0 и 1
+    int* ptr = vec.data();
+
+    int val = *(ptr + 2); // ОШИБКА: выход за границы массива (heap-buffer-overflow)
+    // int val = *(ptr + 1); // ИСПРАВЛЕНИЕ: корректный индекс 1
+
+    std::cout << "Результат: " << val << "\n";
+    return 0;
+}

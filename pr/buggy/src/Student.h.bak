@@ -1,0 +1,17 @@
+#ifndef STUDENT_H
+#define STUDENT_H
+
+#include <string>
+
+// Простой POD-подобный класс студента.
+struct Student {
+    std::string name;
+    int         score;
+};
+
+// Разбирает строку формата "name,score" в объект Student.
+// ВЕРСИЯ С ДЕФЕКТОМ: копирование имени в стековый буфер
+// без проверки длины (stack-buffer-overflow).
+Student parseStudentCsv(const char* line);
+
+#endif // STUDENT_H

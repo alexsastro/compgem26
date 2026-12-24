@@ -1,0 +1,11 @@
+#include <iostream>
+
+int main() {
+    int* data = new int(100);
+    std::cout << "Значение: " << *data << "\n";
+
+    // ОШИБКА: забыли освободить память (утечка 4 байт)
+    // delete data; // ИСПРАВЛЕНИЕ: освобождаем память
+
+    return 0;
+}

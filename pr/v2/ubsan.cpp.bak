@@ -1,0 +1,13 @@
+#include <climits>
+#include <iostream>
+
+int main() {
+    int max_val = INT_MAX;
+    int bonus = 100;
+
+    int sum = max_val + bonus; // ОШИБКА: переполнение int (signed integer overflow)
+    // long long sum = static_cast<long long>(max_val) + bonus; // ИСПРАВЛЕНИЕ: тип long long
+
+    std::cout << "Сумма: " << sum << "\n";
+    return 0;
+}

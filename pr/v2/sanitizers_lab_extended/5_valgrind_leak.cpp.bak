@@ -1,0 +1,23 @@
+#include <iostream>
+
+// Valgrind #1: Утечка динамической памяти (memory leak)
+void processDataBug() {
+    int* data = new int(100);
+    std::cout << "Значение (BUG): " << *data << "\n";
+    // ОШИБКА: забыли вызвать delete data; -> утечка 4 байт
+}
+
+void processDataFixed() {
+    int* data = new int(100);
+    std::cout << "Значение (FIXED): " << *data << "\n";
+    delete data; // ИСПРАВЛЕНО: память освобождена
+}
+
+int main() {
+#ifdef FIXED
+    processDataFixed();
+#else
+    processDataBug();
+#endif
+    return 0;
+}
